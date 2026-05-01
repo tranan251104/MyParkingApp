@@ -1,9 +1,42 @@
-/**
- * @format
- */
-
 import { AppRegistry } from 'react-native';
-import App from './App';
-import { name as appName } from './app.json';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 
-AppRegistry.registerComponent(appName, () => App);
+import SplashScreen from './src/screens/SplashScreen';
+import HomeScreen from './src/screens/HomeScreen';
+import ParkingMapScreen from './src/screens/ParkingMapScreen';
+import SlotDetailScreen from './src/screens/SlotDetailScreen';
+
+const Stack = createStackNavigator();
+
+function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Splash"> 
+        <Stack.Screen 
+          name="Splash" 
+          component={SplashScreen} 
+          options={{ headerShown: false }} 
+        />
+        <Stack.Screen 
+          name="Home" 
+          component={HomeScreen} 
+          options={{ title: 'Trang chủ' }} 
+        />
+        <Stack.Screen 
+          name="ParkingMap" 
+          component={ParkingMapScreen} 
+          options={{ title: 'Sơ đồ bãi xe' }} 
+        />
+        <Stack.Screen 
+          name="SlotDetail" 
+          component={SlotDetailScreen} 
+          options={{ title: 'Chi tiết ô đỗ' }} 
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+AppRegistry.registerComponent('MyParkingApp', () => App);

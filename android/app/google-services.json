@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "131185123398",
+    "firebase_url": "https://iot-7e58b-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "iot-7e58b",
+    "storage_bucket": "iot-7e58b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:131185123398:android:9810c646cec8aa08666a47",
+        "android_client_info": {
+          "package_name": "com.myparkingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALX8GyP7Na9CRbacCwE9EmbelE79veOS0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
