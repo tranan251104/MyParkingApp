@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -14,11 +14,29 @@ const SlotDetailScreen = ({ route, navigation }) => {
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentOccupied, setCurrentOccupied] = useState(slot.occupied);
+  const [currentTime, setCurrentTime] = useState(Date.now());
 
-  // Hàm định dạng timestamp (ms) thành giờ:phút:giây
+  // Cập nhật đồng hồ nhảy giây cho Giờ hiện tại (Giờ ra dự kiến)
+  useEffect(() => {
+    let interval;
+    if (currentOccupied) {
+      interval = setInterval(() => {
+        setCurrentTime(Date.now());
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [currentOccupied]);
+
+  // 🔥 Hàm định dạng thời gian bền bỉ (xử lý mọi kiểu dữ liệu)
   const formatTime = (timestamp) => {
     if (!timestamp) return "--:--:--";
-    const date = new Date(timestamp);
+    
+    // Ép kiểu về số để đảm bảo Date() hoạt động đúng
+    const timeNum = Number(timestamp);
+    const date = new Date(timeNum);
+    
+    if (isNaN(date.getTime())) return "--:--:--";
+
     return date.toLocaleTimeString("vi-VN", {
       hour: "2-digit",
       minute: "2-digit",
@@ -27,42 +45,34 @@ const SlotDetailScreen = ({ route, navigation }) => {
     });
   };
 
-  // 🔥 Format thời gian giống Dart
   const formatDuration = (value) => {
     if (!value) return "0 phút";
-
-    let minutes = 0;
-
-    if (typeof value === "number") {
-      minutes = value;
-    } else {
-      const match = value.toString().replace(/\D/g, "");
-      minutes = parseInt(match) || 0;
-    }
-
+    let minutes = typeof value === "number" ? value : (parseInt(value.toString().replace(/\D/g, "")) || 0);
     if (minutes <= 0) return "Dưới 1 phút";
     if (minutes < 60) return `${minutes} phút`;
-
     const hours = Math.floor(minutes / 60);
     const remaining = minutes % 60;
-
-    if (remaining === 0) return `${hours} giờ`;
-    return `${hours} giờ ${remaining} phút`;
+    return remaining === 0 ? `${hours} giờ` : `${hours} giờ ${remaining} phút`;
   };
 
   const handleCheckOut = async () => {
     setIsProcessing(true);
+    const checkOutTimeAtPress = currentTime;
 
     try {
       const result = await ApiService.checkOut(slot.id);
+
+      // Thử lấy giờ vào từ nhiều tên phím khác nhau
+      const checkInVal = slot.checkInTime || slot.checkinTime || slot.timeIn || slot.check_in;
 
       Alert.alert(
         "Hóa đơn thanh toán",
         `Vị trí: ${result.slot || slot.id}
 Biển số: ${result.plate || slot.plate || "N/A"}
-Giờ vào: ${formatTime(slot.checkInTime)}
-Giờ ra: ${formatTime(Date.now())}
-Thời gian gửi: ${formatDuration(result.durationMinutes)}
+------------------------
+Giờ vào: ${formatTime(checkInVal)}
+Giờ ra: ${formatTime(checkOutTimeAtPress)}
+Tổng thời gian: ${formatDuration(result.durationMinutes)}
 ------------------------
 TỔNG TIỀN: ${result.amount || 0} VNĐ`,
         [
@@ -71,6 +81,7 @@ TỔNG TIỀN: ${result.amount || 0} VNĐ`,
             onPress: () => {
               setCurrentOccupied(false);
               Alert.alert("Thành công", "Thanh toán thành công!");
+              navigation.goBack(); // Logic: Quay lại bản đồ sau khi thanh toán xong
             },
           },
         ]
@@ -83,6 +94,9 @@ TỔNG TIỀN: ${result.amount || 0} VNĐ`,
   };
 
   const themeColor = currentOccupied ? "#ff4d4f" : "#2ecc71";
+
+  // Lấy dữ liệu giờ vào để hiển thị
+  const displayCheckIn = slot.checkInTime || slot.checkinTime || slot.timeIn || slot.check_in;
 
   return (
     <View style={[styles.container, { backgroundColor: currentOccupied ? "#ffecec" : "#eaffea" }]}>
@@ -102,7 +116,13 @@ TỔNG TIỀN: ${result.amount || 0} VNĐ`,
           </View>
           <View style={styles.detailRow}>
             <Text style={styles.detailLabel}>Giờ vào:</Text>
-            <Text style={styles.detailValue}>{formatTime(slot.checkInTime)}</Text>
+            <Text style={styles.detailValue}>{formatTime(displayCheckIn)}</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <Text style={styles.detailLabel}>Giờ hiện tại (Ra):</Text>
+            <Text style={[styles.detailValue, { color: "#ff4d4f" }]}>
+              {formatTime(currentTime)}
+            </Text>
           </View>
         </View>
       )}

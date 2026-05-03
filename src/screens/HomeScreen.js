@@ -9,7 +9,6 @@ import {
 
 const HomeScreen = ({ navigation }) => {
   
-  // Hàm phụ để tạo nút bấm (tương đương _buildMenuButton trong Flutter)
   const MenuButton = ({ title, color, onPress, icon }) => (
     <TouchableOpacity
       style={[styles.button, { backgroundColor: color }]}
@@ -31,7 +30,7 @@ const HomeScreen = ({ navigation }) => {
         <View style={styles.buttonContainer}>
           <MenuButton
             title="XEM BÃI XE REALTIME"
-            color="#2196F3" // Màu Blue giống Flutter
+            color="#2196F3"
             icon="🚗"
             onPress={() => navigation.navigate('ParkingMap')}
           />
@@ -40,9 +39,9 @@ const HomeScreen = ({ navigation }) => {
 
           <MenuButton
             title="THỐNG KÊ SỬ DỤNG"
-            color="#4CAF50" // Màu Green giống Flutter
+            color="#4CAF50"
             icon="📊"
-            onPress={() => navigation.navigate('Stats')}
+            onPress={() => navigation.navigate('Stats')} // Đảm bảo tên 'Stats' khớp với index.js
           />
         </View>
       </View>

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://10.0.2.2:8080/api/parking";
+const BASE_URL = "http://192.168.1.145:8080/api/parking";
 
 const ApiService = {
   // 🔥 Lấy danh sách slot

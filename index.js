@@ -7,6 +7,7 @@ import SplashScreen from './src/screens/SplashScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import ParkingMapScreen from './src/screens/ParkingMapScreen';
 import SlotDetailScreen from './src/screens/SlotDetailScreen';
+import StatsScreen from './src/screens/StatsScreen'; // Đảm bảo đã import
 
 const Stack = createStackNavigator();
 
@@ -33,6 +34,11 @@ function App() {
           name="SlotDetail" 
           component={SlotDetailScreen} 
           options={{ title: 'Chi tiết ô đỗ' }} 
+        />
+        <Stack.Screen
+          name="Stats"
+          component={StatsScreen}
+          options={{ title: 'Thống kê sử dụng' }}
         />
       </Stack.Navigator>
     </NavigationContainer>
